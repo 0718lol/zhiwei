@@ -10,7 +10,8 @@ backend 现状（2026-09 实测）：
 from __future__ import annotations
 
 import re
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from ..errors import ChannelError
 from ..http import get_json

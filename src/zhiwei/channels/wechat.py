@@ -93,7 +93,7 @@ def article(ref: str) -> tuple[dict[str, Any], str]:
             raise ChannelError("wechat-article", str(e)) from e
     try:
         resp = get(ref, ua=DESKTOP_UA, timeout=15.0)
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         raise ChannelError("wechat-article", f"请求失败: {e}") from e
     if resp.status_code != 200:
         raise ChannelError("wechat-article", f"HTTP {resp.status_code}（链接可能已失效）")

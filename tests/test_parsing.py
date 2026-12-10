@@ -6,9 +6,9 @@ import os
 
 import pytest
 
+from zhiwei.channels.wechat import _extract
 from zhiwei.channels.weibo import _clean_post, _parse_hot_ajax, _parse_hot_mobile, _parse_post_ref
 from zhiwei.channels.zhihu import _clean_hot_item, parse_question_id
-from zhiwei.channels.wechat import _extract
 from zhiwei.output import strip_html, truncate
 
 # ---------------- 知乎 ----------------
@@ -153,5 +153,5 @@ def test_truncate_and_strip():
 def test_live_zhihu_hot():
     from zhiwei.channels.zhihu import hot_list
 
-    items, backend = hot_list(5)
+    items, _backend = hot_list(5)
     assert len(items) == 5 and items[0]["title"]

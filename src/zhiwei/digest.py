@@ -146,8 +146,10 @@ def digest(answers: list[dict[str, Any]]) -> dict[str, Any]:
 def digest_markdown(question_title: str, d: dict[str, Any]) -> str:
     lines = []
     lines += [
-        f"共聚合 {d['total_answers']} 个回答、{d['total_votes']} 赞。"
-        f"焦点关键词：{'、'.join(f'{w}({n})' for w, n in d['keywords'])}",
+        (
+            f"共聚合 {d['total_answers']} 个回答、{d['total_votes']} 赞。"
+            f"焦点关键词：{'、'.join(f'{w}({n})' for w, n in d['keywords'])}"
+        ),
         "",
     ]
     label = {"支持": "👍 支持方", "反对": "👎 反对方(质疑)", "事实": "📊 事实/中立", "未知": "❔ 立场不明"}

@@ -9,7 +9,8 @@ backend 现状（2026-09 实测，数据中心 IP 下）：
 from __future__ import annotations
 
 import re
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from ..errors import ChannelError
 from ..http import DESKTOP_UA, MOBILE_UA, get, get_json
@@ -148,7 +149,7 @@ def _clean_post(d: dict[str, Any]) -> dict[str, Any]:
         "comments": d.get("comments_count"),
         "likes": d.get("attitudes_count"),
         "url": d.get("scheme") or "",
-        "source": (d.get("source") or "").strip("  "),
+        "source": (d.get("source") or "").strip(),
     }
 
 

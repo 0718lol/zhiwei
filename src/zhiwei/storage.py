@@ -126,8 +126,10 @@ def timeline_markdown(keyword: str, rows: list[dict[str, Any]], st: dict[str, An
         )
     seen_ts: set[str] = set()
     lines = [
-        f"话题「{keyword}」共出现 {len(rows)} 次（{st['snapshots']} 份快照，"
-        f"{st['first_ts']} → {st['last_ts']}）",
+        (
+            f"话题「{keyword}」共出现 {len(rows)} 次（{st['snapshots']} 份快照，"
+            f"{st['first_ts']} → {st['last_ts']}）"
+        ),
         "",
         "| 时间 | 当次排名 | 话题 | 热度 | 回答数 |",
         "|---|---|---|---|---|",

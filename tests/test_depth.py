@@ -53,7 +53,7 @@ def test_digest_camps_and_representatives():
 def test_digest_markdown_shape():
     d = digest(ANSWERS)
     md = digest_markdown("测试问题", d)
-    assert "观点聚合" not in md or True  # 标题由调用方渲染
+    assert "共聚合 4 个回答" in md
     assert "支持方" in md and "反对方" in md
     assert "方法：确定性规则引擎" in md
     assert "来源：https://www.zhihu.com/question/1/answer/1" in md

@@ -5,10 +5,10 @@ from __future__ import annotations
 import argparse
 import sys
 
-from . import __version__
-from . import digest, summary
+from . import __version__, digest, summary
 from .channels import wechat, weibo, zhihu
-from .doctor import check_all, report as doctor_report
+from .doctor import check_all
+from .doctor import report as doctor_report
 from .output import meta, render
 
 
@@ -162,8 +162,10 @@ def run(args: argparse.Namespace) -> int:
                     f"- 本份 {result['saved']} 条，其中 **{result['new']} 条**是上次快照之后新进榜的",
                     f"- 累计 {result['total_snapshots']} 份快照 / {result['total_rows']} 行，库：{storage.db_path()}",
                     "",
-                    "让时间线长出价值：用任务计划/cron 每小时跑一次 `zhiwei snapshot`，"
-                    "然后用 `zhiwei timeline <关键词>` 回放演化。",
+                    (
+                        "让时间线长出价值：用任务计划/cron 每小时跑一次 `zhiwei snapshot`，"
+                        "然后用 `zhiwei timeline <关键词>` 回放演化。"
+                    ),
                 ],
                 data,
                 as_json,
