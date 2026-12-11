@@ -134,6 +134,25 @@ def test_wechat_extract_rejects_verify_page():
         _extract("<html><title>环境异常</title><body>去验证</body></html>", "https://mp.weixin.qq.com/s/x")
 
 
+def test_wechat_mcp_mode_blocks_local_file_probe(tmp_path):
+    from zhiwei.channels.wechat import _parse_ref, article
+
+    secret = tmp_path / "secret.html"
+    secret.write_text(WECHAT_HTML, encoding="utf-8")
+
+    # Local CLI/test mode still works
+    art, backend = article(str(secret), allow_local_file=True)
+    assert backend == "local-file"
+    assert art["title"] == "深度好文"
+
+    # MCP mode rejects local file paths to prevent arbitrary file probe/read
+    with pytest.raises(ValueError, match="MCP 模式仅接受"):
+        article(str(secret), allow_local_file=False)
+
+    # Cleartext HTTP wechat URLs are upgraded to HTTPS
+    assert _parse_ref("http://mp.weixin.qq.com/s/abc", allow_local_file=False) == "https://mp.weixin.qq.com/s/abc"
+
+
 # ---------------- 输出 ----------------
 
 

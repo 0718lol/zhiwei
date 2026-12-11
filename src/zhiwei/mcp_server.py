@@ -52,8 +52,8 @@ def main() -> int:
 
     @mcp.tool()
     def wechat_article(target: str) -> str:
-        """微信公众号单篇文章 → 干净 markdown 全文. target 为文章 URL 或本地 HTML 路径."""
-        art, backend = wechat.article(target)
+        """微信公众号单篇文章 → 干净 markdown 全文. target 仅接受 mp.weixin.qq.com 文章 URL."""
+        art, backend = wechat.article(target, allow_local_file=False)
         return f"(backend: {backend})\n\n{wechat.article_markdown(art)}"
 
     @mcp.tool()
@@ -80,10 +80,10 @@ def main() -> int:
     @mcp.tool()
     def wechat_summary(target: str, sentences: int = 5) -> str:
         """公众号文章 → TextRank 抽取式摘要 + 关键数据点（确定性，无 LLM）.
-        target 为文章 URL 或本地 HTML 路径."""
+        target 仅接受 mp.weixin.qq.com 文章 URL."""
         from . import summary as summary_mod
 
-        art, backend = wechat.article(target)
+        art, backend = wechat.article(target, allow_local_file=False)
         s = summary_mod.summarize(art["content"], max(1, min(sentences, 15)))
         meta_line = f"- 公众号: {art['account']} · 发布: {art['publish_time'] or '未知'} · backend: {backend}"
         return summary_mod.summary_markdown(art["title"], meta_line, s)

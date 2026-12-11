@@ -17,16 +17,22 @@ from ..http import DESKTOP_UA, get
 from ..output import html_to_markdown
 
 URL_RE = re.compile(r"(https?://mp\.weixin\.qq\.com/s[?/\S]*)")
+_MAX_LOCAL_FILE_BYTES = 10 * 1024 * 1024
 
 
-def _parse_ref(text: str) -> str:
-    """接受完整 URL 或本地 HTML 文件路径."""
+def _parse_ref(text: str, *, allow_local_file: bool = True) -> str:
+    """接受完整 URL 或（仅限本地 CLI/测试时）本地 HTML 文件路径."""
     text = text.strip()
     m = URL_RE.search(text)
     if m:
-        return m.group(1)
-    if Path(text).is_file():
+        url = m.group(1)
+        if url.startswith("http://"):
+            url = "https://" + url[len("http://") :]
+        return url
+    if allow_local_file and Path(text).is_file():
         return text
+    if not allow_local_file:
+        raise ValueError(f"MCP 模式仅接受 mp.weixin.qq.com 文章 URL: {text[:80]!r}")
     raise ValueError(f"不是有效的公众号文章 URL 或本地文件: {text[:80]!r}")
 
 
@@ -82,11 +88,14 @@ def _extract(html: str, source_url: str) -> dict[str, Any]:
     }
 
 
-def article(ref: str) -> tuple[dict[str, Any], str]:
-    """返回 (文章数据, backend 名). ref 可以是 URL 或本地 HTML 路径."""
-    ref = _parse_ref(ref)
+def article(ref: str, *, allow_local_file: bool = True) -> tuple[dict[str, Any], str]:
+    """返回 (文章数据, backend 名). ref 为 mp.weixin.qq.com URL 或（allow_local_file=True 时）本地 HTML 路径."""
+    ref = _parse_ref(ref, allow_local_file=allow_local_file)
     if not ref.startswith("http"):
-        html = Path(ref).read_text(encoding="utf-8", errors="replace")
+        local_path = Path(ref)
+        if local_path.stat().st_size > _MAX_LOCAL_FILE_BYTES:
+            raise ChannelError("wechat-article", "本地 HTML 文件超过 10 MB 上限")
+        html = local_path.read_text(encoding="utf-8", errors="replace")
         try:
             return _extract(html, ref), "local-file"
         except ValueError as e:
