@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "zhiwei"
-version = "0.1.0"
+version = "0.1.1"
 description = "知微 — 给 AI Agent 的中文互联网深度层：知乎 · 微博 · 微信公众号 (public content only)"
 readme = "README.md"
 requires-python = ">=3.10"

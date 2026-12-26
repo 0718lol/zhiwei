@@ -1,13 +1,13 @@
 # 发布与推广手册（内部执行用）
 
-> v0.1.0 已发布到 GitHub 和 PyPI。本文件是剩余分发动作的执行清单与现成文案——按顺序做，每项 10 分钟以内。
+> v0.1.1 已发布到 GitHub 和 PyPI。本文件是剩余分发动作的执行清单与现成文案——按顺序做，每项 10 分钟以内。
 
 ## 1. 发布 PyPI（已完成）
 
 - 账号：`wanganchang`，已开启 2FA（安全设备 `wanganchang-mac`）。
 - Trusted publisher：项目 `zhiwei` / GitHub `0718lol/zhiwei` / workflow `release.yml` / Environment `Any`。
 - 发布 workflow：`.github/workflows/release.yml`，push `v*` tag 自动构建并发布；使用 OIDC Trusted Publishing，**不需要**在 GitHub Secrets 里配置 `PYPI_API_TOKEN`。
-- 已发布：`zhiwei 0.1.0` — https://pypi.org/project/zhiwei/0.1.0/
+- 已发布：`zhiwei 0.1.1` — https://pypi.org/project/zhiwei/0.1.1/
 - 后续发版：更新 `pyproject.toml` 的 `version` → commit → `git tag vX.Y.Z && git push origin vX.Y.Z` → Actions 自动发布。
 - 项目名 `zhiwei` 若不可用：备选 `zhiwei-mcp` / `zhiwei-cli`（改 `pyproject.toml` 的 `name`，import 名不变）。
 - 安装文档已更新为 `pip install zhiwei` / `pip install "zhiwei[mcp]"`。
