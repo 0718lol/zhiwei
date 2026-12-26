@@ -20,9 +20,9 @@ pip --version
 优先 pipx / 用户级安装；在项目 venv 里则直接装进 venv：
 
 ```bash
-pip install "zhiwei @ git+https://github.com/0718lol/zhiwei.git"
+pip install zhiwei
 # 如需 MCP server 再加：
-pip install "mcp>=1.2"
+pip install "zhiwei[mcp]"
 ```
 
 默认**只装进当前环境**，不要动系统包、不要写任何全局配置。

@@ -70,9 +70,17 @@ AI Agent 能帮你写代码、读英文网页——但中文互联网对它几�
 
 三者互补不冲突：Agent Reach 负责"连上"，markitdown 负责"文件"，知微负责"中文内容读透"。
 
-## 装好即用（一句话安装）
+## 安装
 
-把下面这句复制给你的 Agent（Claude Code / Cursor / OpenClaw …）：
+直接用 pip：
+
+```bash
+pip install zhiwei
+# 如需 MCP server：
+pip install "zhiwei[mcp]"
+```
+
+也可以把下面这句复制给你的 Agent（Claude Code / Cursor / OpenClaw …）：
 
 ```
 帮我安装知微：https://raw.githubusercontent.com/0718lol/zhiwei/main/docs/install.md
@@ -98,7 +106,7 @@ Agent 会自己完成安装、验证、并汇报各渠道状态。
 ## 给 Agent 接上 MCP
 
 ```bash
-pip install "zhiwei @ git+https://github.com/0718lol/zhiwei.git" "mcp>=1.2"
+pip install "zhiwei[mcp]"
 ```
 
 `.mcp.json`（Claude Code）：
@@ -136,8 +144,8 @@ pip install "zhiwei @ git+https://github.com/0718lol/zhiwei.git" "mcp>=1.2"
 ### 🎯 近期执行清单（v0.2 前）
 
 - [ ] **国内网络实测**：`zhiwei doctor` 全绿（微博双后端、知乎问答），真实公众号文章跑通 `wechat-summary`
-- [ ] **恢复 CI**：workflow 因推送权限暂存于 `docs/ci.yml.example`，恢复方法见其提交信息
-- [ ] **发布 PyPI**：`pip install zhiwei` / `uvx zhiwei-mcp`，安装摩擦降一个数量级
+- [x] **恢复 CI**：GitHub Actions CI 已启用（`.github/workflows/ci.yml`）
+- [x] **发布 PyPI**：`pip install zhiwei` / `uvx zhiwei-mcp`，安装摩擦降一个数量级
 - [ ] **提交 MCP 目录**：glama / smithery / mcp.so / PulseMCP，以及 awesome-claude-code 类清单
 - [ ] **共生渠道**：向 [Agent Reach](https://github.com/Panniantong/Agent-Reach) 提议成为其知乎/微博/公众号的官方后端（借 8 万+星分发）
 
@@ -160,7 +168,7 @@ pip install "zhiwei @ git+https://github.com/0718lol/zhiwei.git" "mcp>=1.2"
 
 ## English (brief)
 
-**ZhiWei** is a Chinese-web depth layer for AI agents: Zhihu (hot list, Q&A), Weibo (hot search, posts), WeChat Official Account articles — public content only, no login states, local-first, LLM-optimized markdown output, CLI + MCP server. Install: `pip install "zhiwei @ git+https://github.com/0718lol/zhiwei.git"`. Paste the one-liner in docs/install.md to your agent and it self-installs.
+**ZhiWei** is a Chinese-web depth layer for AI agents: Zhihu (hot list, Q&A), Weibo (hot search, posts), WeChat Official Account articles — public content only, no login states, local-first, LLM-optimized markdown output, CLI + MCP server. Install: `pip install zhiwei` (MCP: `pip install "zhiwei[mcp]"`). Paste the one-liner in docs/install.md to your agent and it self-installs.
 
 ## License
 
