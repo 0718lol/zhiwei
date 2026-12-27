@@ -28,6 +28,11 @@ dependencies = [
 mcp = ["mcp>=1.2.0"]
 dev = ["pytest>=8.0", "ruff>=0.6"]
 
+[project.urls]
+Homepage = "https://github.com/0718lol/zhiwei"
+Repository = "https://github.com/0718lol/zhiwei"
+Issues = "https://github.com/0718lol/zhiwei/issues"
+
 [project.scripts]
 zhiwei = "zhiwei.cli:main"
 zhiwei-mcp = "zhiwei.mcp_server:main"
